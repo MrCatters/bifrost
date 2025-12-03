@@ -63,7 +63,7 @@ func createAnthropicMessagesRouteConfig(pathPrefix string) []RouteConfig {
 			RequestConverter: func(ctx *context.Context, req interface{}) (*schemas.BifrostRequest, error) {
 				if anthropicReq, ok := req.(*anthropic.AnthropicMessageRequest); ok {
 					return &schemas.BifrostRequest{
-						ResponsesRequest: anthropicReq.ToBifrostResponsesRequest(),
+						ChatRequest: anthropicReq.ToBifrostChatRequest(),
 					}, nil
 				}
 				return nil, errors.New("invalid request type")
